@@ -3748,6 +3748,10 @@
               {
                 "name": "LOCKED",
                 "integer": 4
+              },
+              {
+                "name": "PRECONDITION_FAILED",
+                "integer": 5
               }
             ]
           },
@@ -4877,6 +4881,17 @@
                 "name": "if_none_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 12,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
+              },
+              {
+                "id": 11,
+                "name": "if_match_version",
+                "type": "bytes"
               }
             ]
           },
@@ -5106,6 +5121,11 @@
               {
                 "id": 6,
                 "name": "report_missing_bucket",
+                "type": "bool"
+              },
+              {
+                "id": 7,
+                "name": "include_delete_marker",
                 "type": "bool"
               }
             ]
@@ -5417,6 +5437,17 @@
                 "id": 8,
                 "name": "report_missing_bucket",
                 "type": "bool"
+              },
+              {
+                "id": 9,
+                "name": "if_match_version",
+                "type": "bytes"
+              },
+              {
+                "id": 10,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
               }
             ]
           },
@@ -5516,6 +5547,17 @@
                 "id": 2,
                 "name": "object_version",
                 "type": "bytes"
+              },
+              {
+                "id": 3,
+                "name": "if_match_version",
+                "type": "bytes"
+              },
+              {
+                "id": 4,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
               }
             ]
           },
@@ -7896,6 +7938,17 @@
                 "name": "if_none_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 19,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
+              },
+              {
+                "id": 18,
+                "name": "if_match_version",
+                "type": "bytes"
               }
             ]
           },
@@ -10884,6 +10937,10 @@
               {
                 "name": "LOCKED",
                 "integer": 4
+              },
+              {
+                "name": "PRECONDITION_FAILED",
+                "integer": 5
               }
             ]
           },
@@ -12051,6 +12108,17 @@
                 "name": "if_none_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 12,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
+              },
+              {
+                "id": 11,
+                "name": "if_match_version",
+                "type": "bytes"
               }
             ]
           },
@@ -12280,6 +12348,11 @@
               {
                 "id": 6,
                 "name": "report_missing_bucket",
+                "type": "bool"
+              },
+              {
+                "id": 7,
+                "name": "include_delete_marker",
                 "type": "bool"
               }
             ]
@@ -12595,6 +12668,17 @@
                 "id": 8,
                 "name": "report_missing_bucket",
                 "type": "bool"
+              },
+              {
+                "id": 9,
+                "name": "if_match_version",
+                "type": "bytes"
+              },
+              {
+                "id": 10,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
               }
             ]
           },
@@ -12694,6 +12778,17 @@
                 "id": 2,
                 "name": "object_version",
                 "type": "bytes"
+              },
+              {
+                "id": 3,
+                "name": "if_match_version",
+                "type": "bytes"
+              },
+              {
+                "id": 4,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
               }
             ]
           },
@@ -15082,6 +15177,17 @@
                 "name": "if_none_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 19,
+                "name": "if_match",
+                "type": "string",
+                "is_repeated": true
+              },
+              {
+                "id": 18,
+                "name": "if_match_version",
+                "type": "bytes"
               }
             ]
           },

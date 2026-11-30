@@ -2678,6 +2678,8 @@ type CommitObjectRequest struct {
 	IsChecksumComposite           bool                    `json:"is_checksum_composite,omitzero"`
 	EncryptedChecksum             []byte                  `json:"encrypted_checksum,omitzero"`
 	IfNoneMatch                   []string                `json:"if_none_match,omitzero"`
+	IfMatch                       []string                `json:"if_match,omitzero"`
+	IfMatchVersion                []byte                  `json:"if_match_version,omitzero"`
 	XXX_unrecognized              []byte                  `json:"-"`
 }
 
@@ -2695,6 +2697,8 @@ func (m *CommitObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Int32(8, (*int32)(&m.ChecksumAlgorithm))
 	c.Bool(9, &m.IsChecksumComposite)
 	c.Bytes(10, &m.EncryptedChecksum)
+	c.Bytes(11, &m.IfMatchVersion)
+	c.RepeatedString(12, &m.IfMatch)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -2720,13 +2724,15 @@ func (m *CommitObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Int32(8, (*int32)(&m.ChecksumAlgorithm))
 	c.Bool(9, &m.IsChecksumComposite)
 	c.Bytes(10, &m.EncryptedChecksum)
+	c.Bytes(11, &m.IfMatchVersion)
+	c.RepeatedString(12, &m.IfMatch)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(34814, &m.XXX_unrecognized)
+	c.UnrecognizedFields(40958, &m.XXX_unrecognized)
 }
 
 func (m *CommitObjectRequest) GetStreamId() (v storj.StreamID) {
@@ -2795,6 +2801,20 @@ func (m *CommitObjectRequest) GetIsChecksumComposite() (v bool) {
 func (m *CommitObjectRequest) GetEncryptedChecksum() (v []byte) {
 	if m != nil {
 		return m.EncryptedChecksum
+	}
+	return nil
+}
+
+func (m *CommitObjectRequest) GetIfMatchVersion() (v []byte) {
+	if m != nil {
+		return m.IfMatchVersion
+	}
+	return nil
+}
+
+func (m *CommitObjectRequest) GetIfMatch() (v []string) {
+	if m != nil {
+		return m.IfMatch
 	}
 	return nil
 }
@@ -3390,6 +3410,7 @@ type GetObjectRequest struct {
 	ObjectVersion              []byte         `json:"object_version,omitzero"`
 	RedundancySchemePerSegment bool           `json:"redundancy_scheme_per_segment,omitzero"`
 	ReportMissingBucket        bool           `json:"report_missing_bucket,omitzero"`
+	IncludeDeleteMarker        bool           `json:"include_delete_marker,omitzero"`
 	XXX_unrecognized           []byte         `json:"-"`
 }
 
@@ -3403,6 +3424,7 @@ func (m *GetObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bool(4, &m.RedundancySchemePerSegment)
 	c.Bytes(5, &m.ObjectVersion)
 	c.Bool(6, &m.ReportMissingBucket)
+	c.Bool(7, &m.IncludeDeleteMarker)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -3420,13 +3442,14 @@ func (m *GetObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bool(4, &m.RedundancySchemePerSegment)
 	c.Bytes(5, &m.ObjectVersion)
 	c.Bool(6, &m.ReportMissingBucket)
+	c.Bool(7, &m.IncludeDeleteMarker)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(32894, &m.XXX_unrecognized)
+	c.UnrecognizedFields(33022, &m.XXX_unrecognized)
 }
 
 func (m *GetObjectRequest) GetBucket() (v []byte) {
@@ -3467,6 +3490,13 @@ func (m *GetObjectRequest) GetObjectVersion() (v []byte) {
 func (m *GetObjectRequest) GetReportMissingBucket() (v bool) {
 	if m != nil {
 		return m.ReportMissingBucket
+	}
+	return false
+}
+
+func (m *GetObjectRequest) GetIncludeDeleteMarker() (v bool) {
+	if m != nil {
+		return m.IncludeDeleteMarker
 	}
 	return false
 }
@@ -3989,6 +4019,8 @@ type BeginDeleteObjectRequest struct {
 	StreamId                  *storj.StreamID `json:"stream_id,omitzero"`
 	BypassGovernanceRetention bool            `json:"bypass_governance_retention,omitzero"`
 	ReportMissingBucket       bool            `json:"report_missing_bucket,omitzero"`
+	IfMatchVersion            []byte          `json:"if_match_version,omitzero"`
+	IfMatch                   []string        `json:"if_match,omitzero"`
 	XXX_unrecognized          []byte          `json:"-"`
 }
 
@@ -4006,6 +4038,8 @@ func (m *BeginDeleteObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
 	c.Bool(8, &m.ReportMissingBucket)
+	c.Bytes(9, &m.IfMatchVersion)
+	c.RepeatedString(10, &m.IfMatch)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -4030,13 +4064,15 @@ func (m *BeginDeleteObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
 	c.Bool(8, &m.ReportMissingBucket)
+	c.Bytes(9, &m.IfMatchVersion)
+	c.RepeatedString(10, &m.IfMatch)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(33278, &m.XXX_unrecognized)
+	c.UnrecognizedFields(34814, &m.XXX_unrecognized)
 }
 
 func (m *BeginDeleteObjectRequest) GetBucket() (v []byte) {
@@ -4093,6 +4129,20 @@ func (m *BeginDeleteObjectRequest) GetReportMissingBucket() (v bool) {
 		return m.ReportMissingBucket
 	}
 	return false
+}
+
+func (m *BeginDeleteObjectRequest) GetIfMatchVersion() (v []byte) {
+	if m != nil {
+		return m.IfMatchVersion
+	}
+	return nil
+}
+
+func (m *BeginDeleteObjectRequest) GetIfMatch() (v []string) {
+	if m != nil {
+		return m.IfMatch
+	}
+	return nil
 }
 
 func (m *BeginDeleteObjectRequest) GetHeader() (v *RequestHeader) {
@@ -4296,9 +4346,11 @@ func (m *DeleteObjectsRequest) GetHeader() (v *RequestHeader) {
 }
 
 type DeleteObjectsRequestItem struct {
-	EncryptedObjectKey []byte `json:"encrypted_object_key,omitzero"`
-	ObjectVersion      []byte `json:"object_version,omitzero"`
-	XXX_unrecognized   []byte `json:"-"`
+	EncryptedObjectKey []byte   `json:"encrypted_object_key,omitzero"`
+	ObjectVersion      []byte   `json:"object_version,omitzero"`
+	IfMatchVersion     []byte   `json:"if_match_version,omitzero"`
+	IfMatch            []string `json:"if_match,omitzero"`
+	XXX_unrecognized   []byte   `json:"-"`
 }
 
 func (m *DeleteObjectsRequestItem) Encode(c *picobuf.Encoder) bool {
@@ -4307,6 +4359,8 @@ func (m *DeleteObjectsRequestItem) Encode(c *picobuf.Encoder) bool {
 	}
 	c.Bytes(1, &m.EncryptedObjectKey)
 	c.Bytes(2, &m.ObjectVersion)
+	c.Bytes(3, &m.IfMatchVersion)
+	c.RepeatedString(4, &m.IfMatch)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
 }
@@ -4317,7 +4371,9 @@ func (m *DeleteObjectsRequestItem) Decode(c *picobuf.Decoder) {
 	}
 	c.Bytes(1, &m.EncryptedObjectKey)
 	c.Bytes(2, &m.ObjectVersion)
-	c.UnrecognizedFields(6, &m.XXX_unrecognized)
+	c.Bytes(3, &m.IfMatchVersion)
+	c.RepeatedString(4, &m.IfMatch)
+	c.UnrecognizedFields(30, &m.XXX_unrecognized)
 }
 
 func (m *DeleteObjectsRequestItem) GetEncryptedObjectKey() (v []byte) {
@@ -4330,6 +4386,20 @@ func (m *DeleteObjectsRequestItem) GetEncryptedObjectKey() (v []byte) {
 func (m *DeleteObjectsRequestItem) GetObjectVersion() (v []byte) {
 	if m != nil {
 		return m.ObjectVersion
+	}
+	return nil
+}
+
+func (m *DeleteObjectsRequestItem) GetIfMatchVersion() (v []byte) {
+	if m != nil {
+		return m.IfMatchVersion
+	}
+	return nil
+}
+
+func (m *DeleteObjectsRequestItem) GetIfMatch() (v []string) {
+	if m != nil {
+		return m.IfMatch
 	}
 	return nil
 }
@@ -10825,6 +10895,8 @@ type FinishCopyObjectRequest struct {
 	NewEncryptedChecksum         []byte                  `json:"new_encrypted_checksum,omitzero"`
 	NewSegmentKeys               []*EncryptedKeyAndNonce `json:"new_segment_keys,omitzero"`
 	IfNoneMatch                  []string                `json:"if_none_match,omitzero"`
+	IfMatch                      []string                `json:"if_match,omitzero"`
+	IfMatchVersion               []byte                  `json:"if_match_version,omitzero"`
 	XXX_unrecognized             []byte                  `json:"-"`
 }
 
@@ -10855,6 +10927,8 @@ func (m *FinishCopyObjectRequest) Encode(c *picobuf.Encoder) bool {
 	}
 	c.Bool(16, &m.NewIsChecksumComposite)
 	c.Bytes(17, &m.NewEncryptedChecksum)
+	c.Bytes(18, &m.IfMatchVersion)
+	c.RepeatedString(19, &m.IfMatch)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
 }
@@ -10894,7 +10968,9 @@ func (m *FinishCopyObjectRequest) Decode(c *picobuf.Decoder) {
 	})
 	c.Bool(16, &m.NewIsChecksumComposite)
 	c.Bytes(17, &m.NewEncryptedChecksum)
-	c.UnrecognizedFields(262142, &m.XXX_unrecognized)
+	c.Bytes(18, &m.IfMatchVersion)
+	c.RepeatedString(19, &m.IfMatch)
+	c.UnrecognizedFields(1048574, &m.XXX_unrecognized)
 }
 
 func (m *FinishCopyObjectRequest) GetStreamId() (v storj.StreamID) {
@@ -11012,6 +11088,20 @@ func (m *FinishCopyObjectRequest) GetNewIsChecksumComposite() (v bool) {
 func (m *FinishCopyObjectRequest) GetNewEncryptedChecksum() (v []byte) {
 	if m != nil {
 		return m.NewEncryptedChecksum
+	}
+	return nil
+}
+
+func (m *FinishCopyObjectRequest) GetIfMatchVersion() (v []byte) {
+	if m != nil {
+		return m.IfMatchVersion
+	}
+	return nil
+}
+
+func (m *FinishCopyObjectRequest) GetIfMatch() (v []string) {
+	if m != nil {
+		return m.IfMatch
 	}
 	return nil
 }
@@ -11308,11 +11398,12 @@ func (m Object_Status) String() string {
 type DeleteObjectsResponseItem_Status int32
 
 const (
-	DeleteObjectsResponseItem_INTERNAL_ERROR DeleteObjectsResponseItem_Status = 0
-	DeleteObjectsResponseItem_UNAUTHORIZED   DeleteObjectsResponseItem_Status = 1
-	DeleteObjectsResponseItem_NOT_FOUND      DeleteObjectsResponseItem_Status = 2
-	DeleteObjectsResponseItem_OK             DeleteObjectsResponseItem_Status = 3
-	DeleteObjectsResponseItem_LOCKED         DeleteObjectsResponseItem_Status = 4
+	DeleteObjectsResponseItem_INTERNAL_ERROR      DeleteObjectsResponseItem_Status = 0
+	DeleteObjectsResponseItem_UNAUTHORIZED        DeleteObjectsResponseItem_Status = 1
+	DeleteObjectsResponseItem_NOT_FOUND           DeleteObjectsResponseItem_Status = 2
+	DeleteObjectsResponseItem_OK                  DeleteObjectsResponseItem_Status = 3
+	DeleteObjectsResponseItem_LOCKED              DeleteObjectsResponseItem_Status = 4
+	DeleteObjectsResponseItem_PRECONDITION_FAILED DeleteObjectsResponseItem_Status = 5
 )
 
 func (m DeleteObjectsResponseItem_Status) String() string {
@@ -11327,6 +11418,8 @@ func (m DeleteObjectsResponseItem_Status) String() string {
 		return "OK"
 	case DeleteObjectsResponseItem_LOCKED:
 		return "LOCKED"
+	case DeleteObjectsResponseItem_PRECONDITION_FAILED:
+		return "PRECONDITION_FAILED"
 	default:
 		return "DeleteObjectsResponseItem_Status(" + strconv.Itoa(int(m)) + ")"
 	}

@@ -470,7 +470,32 @@ message CommitObjectRequest {
     bool                    is_checksum_composite = 9;
     bytes                   encrypted_checksum    = 10;
 
+    // if_none_match makes the commit conditional like the If-None-Match header,
+    // whose values it has. Only * is supported, which makes it conditional on the
+    // object not existing: it succeeds only if the object's latest version that's
+    // either committed or a delete marker isn't committed. Otherwise it fails with
+    // FailedPrecondition. Other values fail with Unimplemented.
     repeated string if_none_match = 6;
+
+    // if_match makes the commit conditional like the If-Match header, whose values
+    // it has. Only * is supported, which makes it conditional on the object
+    // existing: it succeeds only if the object's latest version that's either
+    // committed or a delete marker is committed. Otherwise it fails with NotFound
+    // if there's no such version, and with MethodNotAllowed if it's a delete
+    // marker. Other values fail with Unimplemented, and setting if_match_version
+    // too with InvalidArgument. For an If-Match condition on an ETag, which the
+    // satellite can't read, a client checks the ETag itself and sets
+    // if_match_version to the version it checked instead.
+    repeated string if_match = 12;
+
+    // if_match_version makes the commit conditional: it succeeds only if the
+    // object's latest version that's either committed or a delete marker is
+    // committed and has this version ID (encoded like object_version). Otherwise it
+    // fails with NotFound if there's no such version, with MethodNotAllowed if
+    // it's a delete marker, and with FailedPrecondition if it's another version.
+    // Clients use it to make If-Match conditions atomic, by first checking the
+    // condition against that version.
+    bytes if_match_version = 11;
 }
 
 message CommitObjectResponse {
@@ -594,6 +619,11 @@ message GetObjectRequest {
     // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
     // reports it as a missing object, which clients that don't ask for this expect.
     bool report_missing_bucket = 6;
+
+    // include_delete_marker asks the satellite to return the latest version of the
+    // object when it's a delete marker, rather than to report the object as missing.
+    // It has no effect with object_version.
+    bool include_delete_marker = 7;
 }
 
 message GetObjectResponse {
@@ -697,6 +727,26 @@ message BeginDeleteObjectRequest {
     // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
     // reports deleting from it as deleting nothing, which clients that don't ask for this expect.
     bool report_missing_bucket = 8;
+
+    // if_match_version makes deleting the latest version conditional, so
+    // object_version must be empty with it: the deletion succeeds only if
+    // the object's latest version that's either committed or a delete
+    // marker is committed and has this version ID (encoded like
+    // object_version). Otherwise it fails like the if_match_version of
+    // CommitObjectRequest. Clients use it to make If-Match conditions
+    // atomic, by first checking the condition against that version.
+    bytes if_match_version = 9;
+
+    // if_match makes deleting the latest version conditional like the If-Match
+    // header, whose values it has. Only * is supported, which makes it conditional
+    // on the object existing: it succeeds only if the object's latest version
+    // that's either committed or a delete marker is committed. Otherwise it fails
+    // with NotFound if there's no such version, and with MethodNotAllowed if it's
+    // a delete marker. Other values fail with Unimplemented, and setting
+    // if_match_version too with InvalidArgument. For an If-Match condition on an
+    // ETag, which the satellite can't read, a client checks the ETag itself and
+    // sets if_match_version to the version it checked instead.
+    repeated string if_match = 10;
 }
 
 message BeginDeleteObjectResponse {
@@ -726,6 +776,28 @@ message DeleteObjectsRequest {
 message DeleteObjectsRequestItem {
     bytes encrypted_object_key = 1;
     bytes object_version = 2;
+
+    // if_match_version makes deleting the latest version conditional, so
+    // object_version must be empty with it: the deletion succeeds only if the
+    // object's latest version that's either committed or a delete marker is
+    // committed and has this version ID (encoded like object_version). Otherwise
+    // the item's status is NOT_FOUND if there's no such version, and
+    // PRECONDITION_FAILED if it's a delete marker or another version. Clients use
+    // it to make If-Match conditions atomic, by first checking the condition
+    // against that version.
+    bytes if_match_version = 3;
+
+    // if_match makes deleting the latest version conditional like the If-Match
+    // header, whose values it has. Only * is supported, which makes it conditional
+    // on the object existing: it succeeds only if the object's latest version
+    // that's either committed or a delete marker is committed. Otherwise the
+    // item's status is NOT_FOUND if there's no such version, and
+    // PRECONDITION_FAILED if it's a delete marker. Other values fail the request
+    // with Unimplemented, and setting if_match_version too with InvalidArgument.
+    // For an If-Match condition on an ETag, which the satellite can't read, a
+    // client checks the ETag itself and sets if_match_version to the version it
+    // checked instead.
+    repeated string if_match = 4;
 }
 
 message DeleteObjectsResponse {
@@ -739,6 +811,7 @@ message DeleteObjectsResponseItem {
         NOT_FOUND = 2;
         OK = 3;
         LOCKED = 4;
+        PRECONDITION_FAILED = 5;
     }
 
     bytes encrypted_object_key = 1;
@@ -1373,7 +1446,32 @@ message FinishCopyObjectRequest {
 
     repeated EncryptedKeyAndNonce new_segment_keys = 6;
 
+    // if_none_match makes the copy conditional like the If-None-Match header,
+    // whose values it has. Only * is supported, which makes it conditional on the
+    // object not existing: it succeeds only if the object's latest version that's
+    // either committed or a delete marker isn't committed. Otherwise it fails with
+    // FailedPrecondition. Other values fail with Unimplemented.
     repeated string if_none_match = 12;
+
+    // if_match makes the copy conditional like the If-Match header, whose values
+    // it has. Only * is supported, which makes it conditional on the object
+    // existing: it succeeds only if the object's latest version that's either
+    // committed or a delete marker is committed. Otherwise it fails with NotFound
+    // if there's no such version, and with MethodNotAllowed if it's a delete
+    // marker. Other values fail with Unimplemented, and setting if_match_version
+    // too with InvalidArgument. For an If-Match condition on an ETag, which the
+    // satellite can't read, a client checks the ETag itself and sets
+    // if_match_version to the version it checked instead.
+    repeated string if_match = 19;
+
+    // if_match_version makes the copy conditional: it succeeds only if the
+    // object's latest version that's either committed or a delete marker is
+    // committed and has this version ID (encoded like object_version). Otherwise it
+    // fails with NotFound if there's no such version, with MethodNotAllowed if
+    // it's a delete marker, and with FailedPrecondition if it's another version.
+    // Clients use it to make If-Match conditions atomic, by first checking the
+    // condition against that version.
+    bytes if_match_version = 18;
 }
 
 message FinishCopyObjectResponse {

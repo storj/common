@@ -21,4 +21,9 @@ const (
 
 	// DeleteObjectsStatusLocked indicates that the object's Object Lock configuration prevented its deletion.
 	DeleteObjectsStatusLocked = DeleteObjectsStatus(4)
+
+	// DeleteObjectsStatusPreconditionFailed indicates that the object was not deleted because
+	// its latest version wasn't the one that the deletion was conditional on, or was a delete
+	// marker.
+	DeleteObjectsStatusPreconditionFailed = DeleteObjectsStatus(5)
 )
