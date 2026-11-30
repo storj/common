@@ -2960,16 +2960,17 @@ func (m *ListPendingObjectStreamsResponse) GetMore() (v bool) {
 }
 
 type DownloadObjectRequest struct {
-	Header             *RequestHeader `json:"header,omitzero"`
-	Bucket             []byte         `json:"bucket,omitzero"`
-	EncryptedObjectKey []byte         `json:"encrypted_object_key,omitzero"`
-	ObjectVersion      []byte         `json:"object_version,omitzero"`
-	Limit              int32          `json:"limit,omitzero"`
-	Range              *Range         `json:"range,omitzero"`
-	DesiredNodes       int32          `json:"desired_nodes,omitzero"`
-	LiteRequest        bool           `json:"lite_request,omitzero"`
-	ServerSideCopy     bool           `json:"server_side_copy,omitzero"`
-	XXX_unrecognized   []byte         `json:"-"`
+	Header              *RequestHeader `json:"header,omitzero"`
+	Bucket              []byte         `json:"bucket,omitzero"`
+	EncryptedObjectKey  []byte         `json:"encrypted_object_key,omitzero"`
+	ObjectVersion       []byte         `json:"object_version,omitzero"`
+	Limit               int32          `json:"limit,omitzero"`
+	Range               *Range         `json:"range,omitzero"`
+	DesiredNodes        int32          `json:"desired_nodes,omitzero"`
+	LiteRequest         bool           `json:"lite_request,omitzero"`
+	ServerSideCopy      bool           `json:"server_side_copy,omitzero"`
+	ReportMissingBucket bool           `json:"report_missing_bucket,omitzero"`
+	XXX_unrecognized    []byte         `json:"-"`
 }
 
 func (m *DownloadObjectRequest) Encode(c *picobuf.Encoder) bool {
@@ -2986,6 +2987,7 @@ func (m *DownloadObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.LiteRequest)
 	c.Bool(8, &m.ServerSideCopy)
+	c.Bool(9, &m.ReportMissingBucket)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -3010,13 +3012,14 @@ func (m *DownloadObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.LiteRequest)
 	c.Bool(8, &m.ServerSideCopy)
+	c.Bool(9, &m.ReportMissingBucket)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(33278, &m.XXX_unrecognized)
+	c.UnrecognizedFields(33790, &m.XXX_unrecognized)
 }
 
 func (m *DownloadObjectRequest) GetBucket() (v []byte) {
@@ -3071,6 +3074,13 @@ func (m *DownloadObjectRequest) GetLiteRequest() (v bool) {
 func (m *DownloadObjectRequest) GetServerSideCopy() (v bool) {
 	if m != nil {
 		return m.ServerSideCopy
+	}
+	return false
+}
+
+func (m *DownloadObjectRequest) GetReportMissingBucket() (v bool) {
+	if m != nil {
+		return m.ReportMissingBucket
 	}
 	return false
 }
@@ -3379,6 +3389,7 @@ type GetObjectRequest struct {
 	Version                    int32          `json:"version,omitzero"`
 	ObjectVersion              []byte         `json:"object_version,omitzero"`
 	RedundancySchemePerSegment bool           `json:"redundancy_scheme_per_segment,omitzero"`
+	ReportMissingBucket        bool           `json:"report_missing_bucket,omitzero"`
 	XXX_unrecognized           []byte         `json:"-"`
 }
 
@@ -3391,6 +3402,7 @@ func (m *GetObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Int32(3, &m.Version)
 	c.Bool(4, &m.RedundancySchemePerSegment)
 	c.Bytes(5, &m.ObjectVersion)
+	c.Bool(6, &m.ReportMissingBucket)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -3407,13 +3419,14 @@ func (m *GetObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Int32(3, &m.Version)
 	c.Bool(4, &m.RedundancySchemePerSegment)
 	c.Bytes(5, &m.ObjectVersion)
+	c.Bool(6, &m.ReportMissingBucket)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(32830, &m.XXX_unrecognized)
+	c.UnrecognizedFields(32894, &m.XXX_unrecognized)
 }
 
 func (m *GetObjectRequest) GetBucket() (v []byte) {
@@ -3449,6 +3462,13 @@ func (m *GetObjectRequest) GetObjectVersion() (v []byte) {
 		return m.ObjectVersion
 	}
 	return nil
+}
+
+func (m *GetObjectRequest) GetReportMissingBucket() (v bool) {
+	if m != nil {
+		return m.ReportMissingBucket
+	}
+	return false
 }
 
 func (m *GetObjectRequest) GetHeader() (v *RequestHeader) {
@@ -3968,6 +3988,7 @@ type BeginDeleteObjectRequest struct {
 	Status                    int32           `json:"status,omitzero"`
 	StreamId                  *storj.StreamID `json:"stream_id,omitzero"`
 	BypassGovernanceRetention bool            `json:"bypass_governance_retention,omitzero"`
+	ReportMissingBucket       bool            `json:"report_missing_bucket,omitzero"`
 	XXX_unrecognized          []byte          `json:"-"`
 }
 
@@ -3984,6 +4005,7 @@ func (m *BeginDeleteObjectRequest) Encode(c *picobuf.Encoder) bool {
 	}
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
+	c.Bool(8, &m.ReportMissingBucket)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -4007,13 +4029,14 @@ func (m *BeginDeleteObjectRequest) Decode(c *picobuf.Decoder) {
 	}
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
+	c.Bool(8, &m.ReportMissingBucket)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(33022, &m.XXX_unrecognized)
+	c.UnrecognizedFields(33278, &m.XXX_unrecognized)
 }
 
 func (m *BeginDeleteObjectRequest) GetBucket() (v []byte) {
@@ -4061,6 +4084,13 @@ func (m *BeginDeleteObjectRequest) GetObjectVersion() (v []byte) {
 func (m *BeginDeleteObjectRequest) GetBypassGovernanceRetention() (v bool) {
 	if m != nil {
 		return m.BypassGovernanceRetention
+	}
+	return false
+}
+
+func (m *BeginDeleteObjectRequest) GetReportMissingBucket() (v bool) {
+	if m != nil {
+		return m.ReportMissingBucket
 	}
 	return false
 }

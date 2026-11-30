@@ -4983,6 +4983,11 @@
                 "id": 8,
                 "name": "server_side_copy",
                 "type": "bool"
+              },
+              {
+                "id": 9,
+                "name": "report_missing_bucket",
+                "type": "bool"
               }
             ]
           },
@@ -5096,6 +5101,11 @@
               {
                 "id": 4,
                 "name": "redundancy_scheme_per_segment",
+                "type": "bool"
+              },
+              {
+                "id": 6,
+                "name": "report_missing_bucket",
                 "type": "bool"
               }
             ]
@@ -5401,6 +5411,11 @@
               {
                 "id": 7,
                 "name": "bypass_governance_retention",
+                "type": "bool"
+              },
+              {
+                "id": 8,
+                "name": "report_missing_bucket",
                 "type": "bool"
               }
             ]
@@ -12142,6 +12157,11 @@
                 "id": 8,
                 "name": "server_side_copy",
                 "type": "bool"
+              },
+              {
+                "id": 9,
+                "name": "report_missing_bucket",
+                "type": "bool"
               }
             ]
           },
@@ -12255,6 +12275,11 @@
               {
                 "id": 4,
                 "name": "redundancy_scheme_per_segment",
+                "type": "bool"
+              },
+              {
+                "id": 6,
+                "name": "report_missing_bucket",
                 "type": "bool"
               }
             ]
@@ -12564,6 +12589,11 @@
               {
                 "id": 7,
                 "name": "bypass_governance_retention",
+                "type": "bool"
+              },
+              {
+                "id": 8,
+                "name": "report_missing_bucket",
                 "type": "bool"
               }
             ]

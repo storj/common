@@ -514,6 +514,10 @@ message DownloadObjectRequest {
     // can be used by trusted uplinks to notify satellite it's not regular download
     // but part of server side copy operation
     bool server_side_copy = 8;
+
+    // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
+    // reports it as a missing object, which clients that don't ask for this expect.
+    bool report_missing_bucket = 9;
 }
 
 message Range {
@@ -583,6 +587,10 @@ message GetObjectRequest {
     // it is always determined per segment.
     // Therefor, this flag should always be set to true.
     bool redundancy_scheme_per_segment = 4;
+
+    // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
+    // reports it as a missing object, which clients that don't ask for this expect.
+    bool report_missing_bucket = 6;
 }
 
 message GetObjectResponse {
@@ -682,6 +690,10 @@ message BeginDeleteObjectRequest {
     int32 status = 4;
     bytes stream_id = 5 [(gogoproto.customtype) = "StreamID", (gogoproto.nullable) = true];
     bool bypass_governance_retention = 7;
+
+    // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
+    // reports deleting from it as deleting nothing, which clients that don't ask for this expect.
+    bool report_missing_bucket = 8;
 }
 
 message BeginDeleteObjectResponse {
