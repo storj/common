@@ -2679,7 +2679,7 @@ type CommitObjectRequest struct {
 	EncryptedChecksum             []byte                  `json:"encrypted_checksum,omitzero"`
 	IfNoneMatch                   []string                `json:"if_none_match,omitzero"`
 	IfMatch                       []string                `json:"if_match,omitzero"`
-	IfMatchVersion                []byte                  `json:"if_match_version,omitzero"`
+	IfMatchStreamId               *storj.StreamID         `json:"if_match_stream_id,omitzero"`
 	XXX_unrecognized              []byte                  `json:"-"`
 }
 
@@ -2697,7 +2697,9 @@ func (m *CommitObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Int32(8, (*int32)(&m.ChecksumAlgorithm))
 	c.Bool(9, &m.IsChecksumComposite)
 	c.Bytes(10, &m.EncryptedChecksum)
-	c.Bytes(11, &m.IfMatchVersion)
+	if m.IfMatchStreamId != nil {
+		m.IfMatchStreamId.PicoEncode(c, 11)
+	}
 	c.RepeatedString(12, &m.IfMatch)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
@@ -2724,7 +2726,12 @@ func (m *CommitObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Int32(8, (*int32)(&m.ChecksumAlgorithm))
 	c.Bool(9, &m.IsChecksumComposite)
 	c.Bytes(10, &m.EncryptedChecksum)
-	c.Bytes(11, &m.IfMatchVersion)
+	if c.MatchField(11, 2) {
+		if m.IfMatchStreamId == nil {
+			m.IfMatchStreamId = new(storj.StreamID)
+		}
+		m.IfMatchStreamId.PicoDecode(c, 11)
+	}
 	c.RepeatedString(12, &m.IfMatch)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
@@ -2805,9 +2812,9 @@ func (m *CommitObjectRequest) GetEncryptedChecksum() (v []byte) {
 	return nil
 }
 
-func (m *CommitObjectRequest) GetIfMatchVersion() (v []byte) {
+func (m *CommitObjectRequest) GetIfMatchStreamId() (v *storj.StreamID) {
 	if m != nil {
-		return m.IfMatchVersion
+		return m.IfMatchStreamId
 	}
 	return nil
 }
@@ -4019,7 +4026,7 @@ type BeginDeleteObjectRequest struct {
 	StreamId                  *storj.StreamID `json:"stream_id,omitzero"`
 	BypassGovernanceRetention bool            `json:"bypass_governance_retention,omitzero"`
 	ReportMissingBucket       bool            `json:"report_missing_bucket,omitzero"`
-	IfMatchVersion            []byte          `json:"if_match_version,omitzero"`
+	IfMatchStreamId           *storj.StreamID `json:"if_match_stream_id,omitzero"`
 	IfMatch                   []string        `json:"if_match,omitzero"`
 	XXX_unrecognized          []byte          `json:"-"`
 }
@@ -4038,7 +4045,9 @@ func (m *BeginDeleteObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
 	c.Bool(8, &m.ReportMissingBucket)
-	c.Bytes(9, &m.IfMatchVersion)
+	if m.IfMatchStreamId != nil {
+		m.IfMatchStreamId.PicoEncode(c, 9)
+	}
 	c.RepeatedString(10, &m.IfMatch)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
@@ -4064,7 +4073,12 @@ func (m *BeginDeleteObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bytes(6, &m.ObjectVersion)
 	c.Bool(7, &m.BypassGovernanceRetention)
 	c.Bool(8, &m.ReportMissingBucket)
-	c.Bytes(9, &m.IfMatchVersion)
+	if c.MatchField(9, 2) {
+		if m.IfMatchStreamId == nil {
+			m.IfMatchStreamId = new(storj.StreamID)
+		}
+		m.IfMatchStreamId.PicoDecode(c, 9)
+	}
 	c.RepeatedString(10, &m.IfMatch)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
@@ -4131,9 +4145,9 @@ func (m *BeginDeleteObjectRequest) GetReportMissingBucket() (v bool) {
 	return false
 }
 
-func (m *BeginDeleteObjectRequest) GetIfMatchVersion() (v []byte) {
+func (m *BeginDeleteObjectRequest) GetIfMatchStreamId() (v *storj.StreamID) {
 	if m != nil {
-		return m.IfMatchVersion
+		return m.IfMatchStreamId
 	}
 	return nil
 }
@@ -4346,11 +4360,11 @@ func (m *DeleteObjectsRequest) GetHeader() (v *RequestHeader) {
 }
 
 type DeleteObjectsRequestItem struct {
-	EncryptedObjectKey []byte   `json:"encrypted_object_key,omitzero"`
-	ObjectVersion      []byte   `json:"object_version,omitzero"`
-	IfMatchVersion     []byte   `json:"if_match_version,omitzero"`
-	IfMatch            []string `json:"if_match,omitzero"`
-	XXX_unrecognized   []byte   `json:"-"`
+	EncryptedObjectKey []byte          `json:"encrypted_object_key,omitzero"`
+	ObjectVersion      []byte          `json:"object_version,omitzero"`
+	IfMatchStreamId    *storj.StreamID `json:"if_match_stream_id,omitzero"`
+	IfMatch            []string        `json:"if_match,omitzero"`
+	XXX_unrecognized   []byte          `json:"-"`
 }
 
 func (m *DeleteObjectsRequestItem) Encode(c *picobuf.Encoder) bool {
@@ -4359,7 +4373,9 @@ func (m *DeleteObjectsRequestItem) Encode(c *picobuf.Encoder) bool {
 	}
 	c.Bytes(1, &m.EncryptedObjectKey)
 	c.Bytes(2, &m.ObjectVersion)
-	c.Bytes(3, &m.IfMatchVersion)
+	if m.IfMatchStreamId != nil {
+		m.IfMatchStreamId.PicoEncode(c, 3)
+	}
 	c.RepeatedString(4, &m.IfMatch)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
@@ -4371,7 +4387,12 @@ func (m *DeleteObjectsRequestItem) Decode(c *picobuf.Decoder) {
 	}
 	c.Bytes(1, &m.EncryptedObjectKey)
 	c.Bytes(2, &m.ObjectVersion)
-	c.Bytes(3, &m.IfMatchVersion)
+	if c.MatchField(3, 2) {
+		if m.IfMatchStreamId == nil {
+			m.IfMatchStreamId = new(storj.StreamID)
+		}
+		m.IfMatchStreamId.PicoDecode(c, 3)
+	}
 	c.RepeatedString(4, &m.IfMatch)
 	c.UnrecognizedFields(30, &m.XXX_unrecognized)
 }
@@ -4390,9 +4411,9 @@ func (m *DeleteObjectsRequestItem) GetObjectVersion() (v []byte) {
 	return nil
 }
 
-func (m *DeleteObjectsRequestItem) GetIfMatchVersion() (v []byte) {
+func (m *DeleteObjectsRequestItem) GetIfMatchStreamId() (v *storj.StreamID) {
 	if m != nil {
-		return m.IfMatchVersion
+		return m.IfMatchStreamId
 	}
 	return nil
 }
@@ -10896,7 +10917,7 @@ type FinishCopyObjectRequest struct {
 	NewSegmentKeys               []*EncryptedKeyAndNonce `json:"new_segment_keys,omitzero"`
 	IfNoneMatch                  []string                `json:"if_none_match,omitzero"`
 	IfMatch                      []string                `json:"if_match,omitzero"`
-	IfMatchVersion               []byte                  `json:"if_match_version,omitzero"`
+	IfMatchStreamId              *storj.StreamID         `json:"if_match_stream_id,omitzero"`
 	XXX_unrecognized             []byte                  `json:"-"`
 }
 
@@ -10927,7 +10948,9 @@ func (m *FinishCopyObjectRequest) Encode(c *picobuf.Encoder) bool {
 	}
 	c.Bool(16, &m.NewIsChecksumComposite)
 	c.Bytes(17, &m.NewEncryptedChecksum)
-	c.Bytes(18, &m.IfMatchVersion)
+	if m.IfMatchStreamId != nil {
+		m.IfMatchStreamId.PicoEncode(c, 18)
+	}
 	c.RepeatedString(19, &m.IfMatch)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
@@ -10968,7 +10991,12 @@ func (m *FinishCopyObjectRequest) Decode(c *picobuf.Decoder) {
 	})
 	c.Bool(16, &m.NewIsChecksumComposite)
 	c.Bytes(17, &m.NewEncryptedChecksum)
-	c.Bytes(18, &m.IfMatchVersion)
+	if c.MatchField(18, 2) {
+		if m.IfMatchStreamId == nil {
+			m.IfMatchStreamId = new(storj.StreamID)
+		}
+		m.IfMatchStreamId.PicoDecode(c, 18)
+	}
 	c.RepeatedString(19, &m.IfMatch)
 	c.UnrecognizedFields(1048574, &m.XXX_unrecognized)
 }
@@ -11092,9 +11120,9 @@ func (m *FinishCopyObjectRequest) GetNewEncryptedChecksum() (v []byte) {
 	return nil
 }
 
-func (m *FinishCopyObjectRequest) GetIfMatchVersion() (v []byte) {
+func (m *FinishCopyObjectRequest) GetIfMatchStreamId() (v *storj.StreamID) {
 	if m != nil {
-		return m.IfMatchVersion
+		return m.IfMatchStreamId
 	}
 	return nil
 }

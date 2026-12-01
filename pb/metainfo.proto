@@ -482,20 +482,21 @@ message CommitObjectRequest {
     // existing: it succeeds only if the object's latest version that's either
     // committed or a delete marker is committed. Otherwise it fails with NotFound
     // if there's no such version, and with MethodNotAllowed if it's a delete
-    // marker. Other values fail with Unimplemented, and setting if_match_version
-    // too with InvalidArgument. For an If-Match condition on an ETag, which the
-    // satellite can't read, a client checks the ETag itself and sets
-    // if_match_version to the version it checked instead.
+    // marker. Other values fail with Unimplemented, and setting
+    // if_match_stream_id too with InvalidArgument. For an If-Match condition on an
+    // ETag, which the satellite can't read, a client checks the ETag itself and
+    // sets if_match_stream_id to the stream ID of the version it checked instead.
     repeated string if_match = 12;
 
-    // if_match_version makes the commit conditional: it succeeds only if the
+    // if_match_stream_id makes the commit conditional: it succeeds only if the
     // object's latest version that's either committed or a delete marker is
-    // committed and has this version ID (encoded like object_version). Otherwise it
+    // committed and has this stream ID, as the satellite returned it. Otherwise it
     // fails with NotFound if there's no such version, with MethodNotAllowed if
     // it's a delete marker, and with FailedPrecondition if it's another version.
-    // Clients use it to make If-Match conditions atomic, by first checking the
-    // condition against that version.
-    bytes if_match_version = 11;
+    // Unlike a version number, a stream ID isn't reused when an object is deleted
+    // and written again. Clients use it to make If-Match conditions atomic, by
+    // first checking the condition against that version.
+    bytes if_match_stream_id = 11 [(pico.field).custom_type = "storj.io/common/storj.StreamID"];
 }
 
 message CommitObjectResponse {
@@ -728,14 +729,14 @@ message BeginDeleteObjectRequest {
     // reports deleting from it as deleting nothing, which clients that don't ask for this expect.
     bool report_missing_bucket = 8;
 
-    // if_match_version makes deleting the latest version conditional, so
+    // if_match_stream_id makes deleting the latest version conditional, so
     // object_version must be empty with it: the deletion succeeds only if
     // the object's latest version that's either committed or a delete
-    // marker is committed and has this version ID (encoded like
-    // object_version). Otherwise it fails like the if_match_version of
+    // marker is committed and has this stream ID, as the satellite returned
+    // it. Otherwise it fails like the if_match_stream_id of
     // CommitObjectRequest. Clients use it to make If-Match conditions
     // atomic, by first checking the condition against that version.
-    bytes if_match_version = 9;
+    bytes if_match_stream_id = 9 [(pico.field).custom_type = "storj.io/common/storj.StreamID"];
 
     // if_match makes deleting the latest version conditional like the If-Match
     // header, whose values it has. Only * is supported, which makes it conditional
@@ -743,9 +744,9 @@ message BeginDeleteObjectRequest {
     // that's either committed or a delete marker is committed. Otherwise it fails
     // with NotFound if there's no such version, and with MethodNotAllowed if it's
     // a delete marker. Other values fail with Unimplemented, and setting
-    // if_match_version too with InvalidArgument. For an If-Match condition on an
+    // if_match_stream_id too with InvalidArgument. For an If-Match condition on an
     // ETag, which the satellite can't read, a client checks the ETag itself and
-    // sets if_match_version to the version it checked instead.
+    // sets if_match_stream_id to the stream ID of the version it checked instead.
     repeated string if_match = 10;
 }
 
@@ -777,15 +778,15 @@ message DeleteObjectsRequestItem {
     bytes encrypted_object_key = 1;
     bytes object_version = 2;
 
-    // if_match_version makes deleting the latest version conditional, so
+    // if_match_stream_id makes deleting the latest version conditional, so
     // object_version must be empty with it: the deletion succeeds only if the
     // object's latest version that's either committed or a delete marker is
-    // committed and has this version ID (encoded like object_version). Otherwise
+    // committed and has this stream ID, as the satellite returned it. Otherwise
     // the item's status is NOT_FOUND if there's no such version, and
     // PRECONDITION_FAILED if it's a delete marker or another version. Clients use
     // it to make If-Match conditions atomic, by first checking the condition
     // against that version.
-    bytes if_match_version = 3;
+    bytes if_match_stream_id = 3 [(pico.field).custom_type = "storj.io/common/storj.StreamID"];
 
     // if_match makes deleting the latest version conditional like the If-Match
     // header, whose values it has. Only * is supported, which makes it conditional
@@ -793,10 +794,10 @@ message DeleteObjectsRequestItem {
     // that's either committed or a delete marker is committed. Otherwise the
     // item's status is NOT_FOUND if there's no such version, and
     // PRECONDITION_FAILED if it's a delete marker. Other values fail the request
-    // with Unimplemented, and setting if_match_version too with InvalidArgument.
+    // with Unimplemented, and setting if_match_stream_id too with InvalidArgument.
     // For an If-Match condition on an ETag, which the satellite can't read, a
-    // client checks the ETag itself and sets if_match_version to the version it
-    // checked instead.
+    // client checks the ETag itself and sets if_match_stream_id to the stream ID
+    // of the version it checked instead.
     repeated string if_match = 4;
 }
 
@@ -1458,20 +1459,21 @@ message FinishCopyObjectRequest {
     // existing: it succeeds only if the object's latest version that's either
     // committed or a delete marker is committed. Otherwise it fails with NotFound
     // if there's no such version, and with MethodNotAllowed if it's a delete
-    // marker. Other values fail with Unimplemented, and setting if_match_version
-    // too with InvalidArgument. For an If-Match condition on an ETag, which the
-    // satellite can't read, a client checks the ETag itself and sets
-    // if_match_version to the version it checked instead.
+    // marker. Other values fail with Unimplemented, and setting
+    // if_match_stream_id too with InvalidArgument. For an If-Match condition on an
+    // ETag, which the satellite can't read, a client checks the ETag itself and
+    // sets if_match_stream_id to the stream ID of the version it checked instead.
     repeated string if_match = 19;
 
-    // if_match_version makes the copy conditional: it succeeds only if the
+    // if_match_stream_id makes the copy conditional: it succeeds only if the
     // object's latest version that's either committed or a delete marker is
-    // committed and has this version ID (encoded like object_version). Otherwise it
+    // committed and has this stream ID, as the satellite returned it. Otherwise it
     // fails with NotFound if there's no such version, with MethodNotAllowed if
     // it's a delete marker, and with FailedPrecondition if it's another version.
-    // Clients use it to make If-Match conditions atomic, by first checking the
-    // condition against that version.
-    bytes if_match_version = 18;
+    // Unlike a version number, a stream ID isn't reused when an object is deleted
+    // and written again. Clients use it to make If-Match conditions atomic, by
+    // first checking the condition against that version.
+    bytes if_match_stream_id = 18 [(pico.field).custom_type = "storj.io/common/storj.StreamID"];
 }
 
 message FinishCopyObjectResponse {

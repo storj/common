@@ -4890,8 +4890,18 @@
               },
               {
                 "id": 11,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(gogoproto.customtype)",
+                    "value": "StreamID"
+                  },
+                  {
+                    "name": "(gogoproto.nullable)",
+                    "value": "true"
+                  }
+                ]
               }
             ]
           },
@@ -5440,8 +5450,18 @@
               },
               {
                 "id": 9,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(gogoproto.customtype)",
+                    "value": "StreamID"
+                  },
+                  {
+                    "name": "(gogoproto.nullable)",
+                    "value": "true"
+                  }
+                ]
               },
               {
                 "id": 10,
@@ -5550,8 +5570,18 @@
               },
               {
                 "id": 3,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(gogoproto.customtype)",
+                    "value": "StreamID"
+                  },
+                  {
+                    "name": "(gogoproto.nullable)",
+                    "value": "true"
+                  }
+                ]
               },
               {
                 "id": 4,
@@ -7947,8 +7977,18 @@
               },
               {
                 "id": 18,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(gogoproto.customtype)",
+                    "value": "StreamID"
+                  },
+                  {
+                    "name": "(gogoproto.nullable)",
+                    "value": "true"
+                  }
+                ]
               }
             ]
           },
@@ -12117,8 +12157,14 @@
               },
               {
                 "id": 11,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(pico.field).custom_type",
+                    "value": "storj.io/common/storj.StreamID"
+                  }
+                ]
               }
             ]
           },
@@ -12671,8 +12717,14 @@
               },
               {
                 "id": 9,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(pico.field).custom_type",
+                    "value": "storj.io/common/storj.StreamID"
+                  }
+                ]
               },
               {
                 "id": 10,
@@ -12781,8 +12833,14 @@
               },
               {
                 "id": 3,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(pico.field).custom_type",
+                    "value": "storj.io/common/storj.StreamID"
+                  }
+                ]
               },
               {
                 "id": 4,
@@ -15186,8 +15244,14 @@
               },
               {
                 "id": 18,
-                "name": "if_match_version",
-                "type": "bytes"
+                "name": "if_match_stream_id",
+                "type": "bytes",
+                "options": [
+                  {
+                    "name": "(pico.field).custom_type",
+                    "value": "storj.io/common/storj.StreamID"
+                  }
+                ]
               }
             ]
           },
