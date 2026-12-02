@@ -26,7 +26,7 @@ type ConcatOpts struct {
 // ConcatWithOpts concatenates Rangers with support for prefetching the next
 // range if specified.
 func ConcatWithOpts(opts ConcatOpts, r ...Ranger) Ranger {
-	if opts.Prefetch {
+	if !opts.Prefetch {
 		return Concat(r...)
 	}
 	return newPrefetchConcatReader(&opts, r...)
