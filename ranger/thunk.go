@@ -96,7 +96,7 @@ func (t *thunk[T]) Result() (rv T, err error) {
 // for that work and closes the result type. If work has already finished and
 // Result has already been called, Close does nothing. If Result is in the
 // process of being called, Close will not interrupt Result and will wait for
-// Result to finish.
+// Result to finish. An error from work itself is not returned.
 func (t *thunk[T]) Close() error {
 	t.mtx.Lock()
 	defer t.mtx.Unlock()
@@ -117,7 +117,9 @@ func (t *thunk[T]) Close() error {
 		panic(resp.panicVal)
 	}
 	if resp.err != nil {
-		return resp.err
+		// work failed, so there is nothing to close. The error belongs to
+		// Result, which nobody called.
+		return nil
 	}
 	return resp.result.Close()
 }

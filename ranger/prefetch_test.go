@@ -5,6 +5,7 @@ package ranger
 
 import (
 	"context"
+	"errors"
 	"io"
 	"sync/atomic"
 	"testing"
@@ -57,4 +58,48 @@ func TestConcatPrefetchesNextRange(t *testing.T) {
 			}
 		})
 	}
+}
+
+// failingRanger fails to open.
+type failingRanger struct{ size int64 }
+
+var errOpen = errors.New("open failed")
+
+func (f failingRanger) Size() int64 { return f.size }
+func (f failingRanger) Range(ctx context.Context, offset, length int64) (io.ReadCloser, error) {
+	return nil, errOpen
+}
+
+// A range that fails to open keeps failing later Reads instead of ending
+// the stream early, and a failed prefetch doesn't fail Close.
+func TestConcatPrefetchOpenFailure(t *testing.T) {
+	opts := ConcatOpts{Prefetch: true, PrefetchWhenBytesRemaining: 4}
+
+	rr := ConcatWithOpts(opts, ByteRanger([]byte("abcd")), failingRanger{4}, ByteRanger([]byte("ijkl")))
+	r, err := rr.Range(context.Background(), 0, rr.Size())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := io.ReadAll(r); !errors.Is(err, errOpen) {
+		t.Fatalf("got %v, want %v", err, errOpen)
+	}
+	if _, err := r.Read(make([]byte, 1)); !errors.Is(err, errOpen) {
+		t.Fatalf("retried Read: got %v, want %v", err, errOpen)
+	}
+	_ = r.Close()
+
+	synctest.Test(t, func(t *testing.T) {
+		rr := ConcatWithOpts(opts, ByteRanger([]byte("abcdefgh")), failingRanger{4})
+		r, err := rr.Range(context.Background(), 0, rr.Size())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := io.ReadFull(r, make([]byte, 5)); err != nil {
+			t.Fatal(err)
+		}
+		synctest.Wait() // prefetch has failed
+		if err := r.Close(); err != nil {
+			t.Fatalf("Close: %v", err)
+		}
+	})
 }

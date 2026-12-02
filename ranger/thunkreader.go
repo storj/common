@@ -17,6 +17,7 @@ type thunkReadCloser struct {
 	// only modified/accessed by Read
 	currentBytesLeft int64
 	currentReader    io.Reader
+	err              error // sticky error from opening the next range
 	next             *thunk[sizedReadCloser]
 
 	// Modified/accessed by Read/Close
@@ -45,6 +46,9 @@ func newThunkReadCloser(opts *ConcatOpts, thunks []*thunk[sizedReadCloser]) (*th
 }
 
 func (t *thunkReadCloser) Read(p []byte) (n int, err error) {
+	if t.err != nil {
+		return 0, t.err
+	}
 	current := t.currentReader
 	if current == nil {
 		return 0, io.EOF
@@ -84,6 +88,9 @@ func (t *thunkReadCloser) advance() error {
 		next, err := t.remaining[0].Result()
 		t.remaining = t.remaining[1:]
 		if err != nil {
+			// the thunk can't be retried, so fail every later Read instead
+			// of reporting io.EOF and truncating the stream.
+			t.err = err
 			eg.Add(err)
 		} else {
 			t.currentReader = next.ReadCloser
