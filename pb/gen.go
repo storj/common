@@ -101,56 +101,6 @@ func main() {
 	}
 
 	{
-		// regenerate the gogo/protobuf test oracle from its own copies of the
-		// .proto files, which TestGogoProtoInSync keeps in sync with these.
-		dir := filepath.Join("internal", "gogopb")
-		old, err := filepath.Glob(filepath.Join(dir, "*.pb.go"))
-		check(err)
-		for _, file := range old {
-			check(os.Remove(file))
-		}
-
-		protofiles, err := filepath.Glob(filepath.Join(dir, "*.proto"))
-		check(err)
-		args := []string{
-			"--gogo_out=paths=source_relative" +
-				",Mgoogle/protobuf/timestamp.proto=github.com/gogo/protobuf/types" +
-				",Mgoogle/protobuf/wrappers.proto=github.com/gogo/protobuf/types:.",
-			"-I=.",
-		}
-		for _, file := range protofiles {
-			if name := filepath.Base(file); name != "gogo.proto" {
-				args = append(args, name)
-			}
-		}
-
-		cmd := exec.Command(*protoc, args...)
-		cmd.Dir = dir
-		fmt.Println(strings.Join(cmd.Args, " "))
-		out, err := cmd.CombinedOutput()
-		if len(out) > 0 {
-			fmt.Println(string(out))
-		}
-		check(err)
-
-		out, err = exec.Command("goimports", "-local", "storj.io", "-w", dir).CombinedOutput()
-		if len(out) > 0 {
-			fmt.Println(string(out))
-		}
-		check(err)
-	}
-
-	{
-		// regenerate the message list that the gogo/protobuf compatibility
-		// test iterates over.
-		out, err := exec.Command("go", "run", "gen_gogocompat.go").CombinedOutput()
-		if len(out) > 0 {
-			fmt.Println(string(out))
-		}
-		check(err)
-	}
-
-	{
 		// also generate grant, which depends on the protobuf files in this folder
 		out, err := exec.Command("go", "generate", "storj.io/common/grant/...").CombinedOutput()
 		if len(out) > 0 {
