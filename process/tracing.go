@@ -145,7 +145,6 @@ func initTracing(ctx context.Context, log *zap.Logger, r *monkit.Registry, insta
 	return func() {
 		unregister()
 		collectorCtxCancel()
-		_ = collector.Close()
 		_ = eg.Wait()
 	}, nil
 }
