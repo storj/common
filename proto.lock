@@ -3109,6 +3109,11 @@
                 "id": 9,
                 "name": "report_missing_bucket",
                 "type": "bool"
+              },
+              {
+                "id": 10,
+                "name": "null_version",
+                "type": "bool"
               }
             ]
           },
@@ -3232,6 +3237,11 @@
               {
                 "id": 7,
                 "name": "include_delete_marker",
+                "type": "bool"
+              },
+              {
+                "id": 8,
+                "name": "null_version",
                 "type": "bool"
               }
             ]
@@ -3564,6 +3574,11 @@
                 "name": "if_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 11,
+                "name": "null_version",
+                "type": "bool"
               }
             ]
           },
@@ -3680,6 +3695,11 @@
                 "name": "if_match",
                 "type": "string",
                 "is_repeated": true
+              },
+              {
+                "id": 5,
+                "name": "null_version",
+                "type": "bool"
               }
             ]
           },
@@ -3721,6 +3741,11 @@
                 "id": 5,
                 "name": "status",
                 "type": "Status"
+              },
+              {
+                "id": 6,
+                "name": "requested_null_version",
+                "type": "bool"
               }
             ]
           },

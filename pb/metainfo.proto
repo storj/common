@@ -547,6 +547,11 @@ message DownloadObjectRequest {
     // report_missing_bucket asks the satellite to report a missing bucket as such. Otherwise it
     // reports it as a missing object, which clients that don't ask for this expect.
     bool report_missing_bucket = 9;
+
+    // null_version asks for the object's null version: the unversioned version
+    // that predates versioning, or one written while versioning was suspended.
+    // It must not be combined with object_version.
+    bool null_version = 10;
 }
 
 message Range {
@@ -625,6 +630,11 @@ message GetObjectRequest {
     // object when it's a delete marker, rather than to report the object as missing.
     // It has no effect with object_version.
     bool include_delete_marker = 7;
+
+    // null_version asks for the object's null version: the unversioned version
+    // that predates versioning, or one written while versioning was suspended.
+    // It must not be combined with object_version.
+    bool null_version = 8;
 }
 
 message GetObjectResponse {
@@ -748,6 +758,14 @@ message BeginDeleteObjectRequest {
     // ETag, which the satellite can't read, a client checks the ETag itself and
     // sets if_match_stream_id to the stream ID of the version it checked instead.
     repeated string if_match = 10;
+
+    // null_version asks the satellite to delete the object's null version: the
+    // unversioned object that predates versioning, or one written while versioning
+    // was suspended. It must not be combined with object_version, and the if_match
+    // conditions must be unset with it, as they apply only to a versionless
+    // deletion. When the null version does not exist the deletion succeeds without
+    // touching any other version, as S3's versionId=null does.
+    bool null_version = 11;
 }
 
 message BeginDeleteObjectResponse {
@@ -799,6 +817,14 @@ message DeleteObjectsRequestItem {
     // client checks the ETag itself and sets if_match_stream_id to the stream ID
     // of the version it checked instead.
     repeated string if_match = 4;
+
+    // null_version asks the satellite to delete the item's null version: the
+    // unversioned object that predates versioning, or one written while versioning
+    // was suspended. It must not be combined with object_version, and the if_match
+    // conditions must be unset with it, as they apply only to a versionless
+    // deletion. When the null version does not exist the item is deleted without
+    // touching any other version, as S3's versionId=null does.
+    bool null_version = 5;
 }
 
 message DeleteObjectsResponse {
@@ -822,6 +848,11 @@ message DeleteObjectsResponseItem {
     DeleteObjectsResponseItemInfo marker = 4;
 
     Status status = 5;
+
+    // requested_null_version echoes that the item asked for the null version, so
+    // a gateway can report versionId=null for it even when the removal info is
+    // empty.
+    bool requested_null_version = 6;
 }
 
 message DeleteObjectsResponseItemInfo {
