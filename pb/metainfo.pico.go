@@ -2997,6 +2997,7 @@ type DownloadObjectRequest struct {
 	LiteRequest         bool           `json:"lite_request,omitzero"`
 	ServerSideCopy      bool           `json:"server_side_copy,omitzero"`
 	ReportMissingBucket bool           `json:"report_missing_bucket,omitzero"`
+	NullVersion         bool           `json:"null_version,omitzero"`
 	XXX_unrecognized    []byte         `json:"-"`
 }
 
@@ -3015,6 +3016,7 @@ func (m *DownloadObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bool(7, &m.LiteRequest)
 	c.Bool(8, &m.ServerSideCopy)
 	c.Bool(9, &m.ReportMissingBucket)
+	c.Bool(10, &m.NullVersion)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -3040,13 +3042,14 @@ func (m *DownloadObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bool(7, &m.LiteRequest)
 	c.Bool(8, &m.ServerSideCopy)
 	c.Bool(9, &m.ReportMissingBucket)
+	c.Bool(10, &m.NullVersion)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(33790, &m.XXX_unrecognized)
+	c.UnrecognizedFields(34814, &m.XXX_unrecognized)
 }
 
 func (m *DownloadObjectRequest) GetBucket() (v []byte) {
@@ -3108,6 +3111,13 @@ func (m *DownloadObjectRequest) GetServerSideCopy() (v bool) {
 func (m *DownloadObjectRequest) GetReportMissingBucket() (v bool) {
 	if m != nil {
 		return m.ReportMissingBucket
+	}
+	return false
+}
+
+func (m *DownloadObjectRequest) GetNullVersion() (v bool) {
+	if m != nil {
+		return m.NullVersion
 	}
 	return false
 }
@@ -3418,6 +3428,7 @@ type GetObjectRequest struct {
 	RedundancySchemePerSegment bool           `json:"redundancy_scheme_per_segment,omitzero"`
 	ReportMissingBucket        bool           `json:"report_missing_bucket,omitzero"`
 	IncludeDeleteMarker        bool           `json:"include_delete_marker,omitzero"`
+	NullVersion                bool           `json:"null_version,omitzero"`
 	XXX_unrecognized           []byte         `json:"-"`
 }
 
@@ -3432,6 +3443,7 @@ func (m *GetObjectRequest) Encode(c *picobuf.Encoder) bool {
 	c.Bytes(5, &m.ObjectVersion)
 	c.Bool(6, &m.ReportMissingBucket)
 	c.Bool(7, &m.IncludeDeleteMarker)
+	c.Bool(8, &m.NullVersion)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -3450,13 +3462,14 @@ func (m *GetObjectRequest) Decode(c *picobuf.Decoder) {
 	c.Bytes(5, &m.ObjectVersion)
 	c.Bool(6, &m.ReportMissingBucket)
 	c.Bool(7, &m.IncludeDeleteMarker)
+	c.Bool(8, &m.NullVersion)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(33022, &m.XXX_unrecognized)
+	c.UnrecognizedFields(33278, &m.XXX_unrecognized)
 }
 
 func (m *GetObjectRequest) GetBucket() (v []byte) {
@@ -3504,6 +3517,13 @@ func (m *GetObjectRequest) GetReportMissingBucket() (v bool) {
 func (m *GetObjectRequest) GetIncludeDeleteMarker() (v bool) {
 	if m != nil {
 		return m.IncludeDeleteMarker
+	}
+	return false
+}
+
+func (m *GetObjectRequest) GetNullVersion() (v bool) {
+	if m != nil {
+		return m.NullVersion
 	}
 	return false
 }
@@ -4028,6 +4048,7 @@ type BeginDeleteObjectRequest struct {
 	ReportMissingBucket       bool            `json:"report_missing_bucket,omitzero"`
 	IfMatchStreamId           *storj.StreamID `json:"if_match_stream_id,omitzero"`
 	IfMatch                   []string        `json:"if_match,omitzero"`
+	NullVersion               bool            `json:"null_version,omitzero"`
 	XXX_unrecognized          []byte          `json:"-"`
 }
 
@@ -4049,6 +4070,7 @@ func (m *BeginDeleteObjectRequest) Encode(c *picobuf.Encoder) bool {
 		m.IfMatchStreamId.PicoEncode(c, 9)
 	}
 	c.RepeatedString(10, &m.IfMatch)
+	c.Bool(11, &m.NullVersion)
 	if m.Header != nil {
 		c.Message(15, m.Header.Encode)
 	}
@@ -4080,13 +4102,14 @@ func (m *BeginDeleteObjectRequest) Decode(c *picobuf.Decoder) {
 		m.IfMatchStreamId.PicoDecode(c, 9)
 	}
 	c.RepeatedString(10, &m.IfMatch)
+	c.Bool(11, &m.NullVersion)
 	c.Message(15, func(c *picobuf.Decoder) {
 		if m.Header == nil {
 			m.Header = new(RequestHeader)
 		}
 		m.Header.Decode(c)
 	})
-	c.UnrecognizedFields(34814, &m.XXX_unrecognized)
+	c.UnrecognizedFields(36862, &m.XXX_unrecognized)
 }
 
 func (m *BeginDeleteObjectRequest) GetBucket() (v []byte) {
@@ -4157,6 +4180,13 @@ func (m *BeginDeleteObjectRequest) GetIfMatch() (v []string) {
 		return m.IfMatch
 	}
 	return nil
+}
+
+func (m *BeginDeleteObjectRequest) GetNullVersion() (v bool) {
+	if m != nil {
+		return m.NullVersion
+	}
+	return false
 }
 
 func (m *BeginDeleteObjectRequest) GetHeader() (v *RequestHeader) {
@@ -4364,6 +4394,7 @@ type DeleteObjectsRequestItem struct {
 	ObjectVersion      []byte          `json:"object_version,omitzero"`
 	IfMatchStreamId    *storj.StreamID `json:"if_match_stream_id,omitzero"`
 	IfMatch            []string        `json:"if_match,omitzero"`
+	NullVersion        bool            `json:"null_version,omitzero"`
 	XXX_unrecognized   []byte          `json:"-"`
 }
 
@@ -4377,6 +4408,7 @@ func (m *DeleteObjectsRequestItem) Encode(c *picobuf.Encoder) bool {
 		m.IfMatchStreamId.PicoEncode(c, 3)
 	}
 	c.RepeatedString(4, &m.IfMatch)
+	c.Bool(5, &m.NullVersion)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
 }
@@ -4394,7 +4426,8 @@ func (m *DeleteObjectsRequestItem) Decode(c *picobuf.Decoder) {
 		m.IfMatchStreamId.PicoDecode(c, 3)
 	}
 	c.RepeatedString(4, &m.IfMatch)
-	c.UnrecognizedFields(30, &m.XXX_unrecognized)
+	c.Bool(5, &m.NullVersion)
+	c.UnrecognizedFields(62, &m.XXX_unrecognized)
 }
 
 func (m *DeleteObjectsRequestItem) GetEncryptedObjectKey() (v []byte) {
@@ -4423,6 +4456,13 @@ func (m *DeleteObjectsRequestItem) GetIfMatch() (v []string) {
 		return m.IfMatch
 	}
 	return nil
+}
+
+func (m *DeleteObjectsRequestItem) GetNullVersion() (v bool) {
+	if m != nil {
+		return m.NullVersion
+	}
+	return false
 }
 
 type DeleteObjectsResponse struct {
@@ -4462,6 +4502,7 @@ type DeleteObjectsResponseItem struct {
 	Removed                *DeleteObjectsResponseItemInfo   `json:"removed,omitzero"`
 	Marker                 *DeleteObjectsResponseItemInfo   `json:"marker,omitzero"`
 	Status                 DeleteObjectsResponseItem_Status `json:"status,omitzero"`
+	RequestedNullVersion   bool                             `json:"requested_null_version,omitzero"`
 	XXX_unrecognized       []byte                           `json:"-"`
 }
 
@@ -4478,6 +4519,7 @@ func (m *DeleteObjectsResponseItem) Encode(c *picobuf.Encoder) bool {
 		c.Message(4, m.Marker.Encode)
 	}
 	c.Int32(5, (*int32)(&m.Status))
+	c.Bool(6, &m.RequestedNullVersion)
 	c.UnrecognizedFields(m.XXX_unrecognized)
 	return true
 }
@@ -4501,7 +4543,8 @@ func (m *DeleteObjectsResponseItem) Decode(c *picobuf.Decoder) {
 		m.Marker.Decode(c)
 	})
 	c.Int32(5, (*int32)(&m.Status))
-	c.UnrecognizedFields(62, &m.XXX_unrecognized)
+	c.Bool(6, &m.RequestedNullVersion)
+	c.UnrecognizedFields(126, &m.XXX_unrecognized)
 }
 
 func (m *DeleteObjectsResponseItem) GetEncryptedObjectKey() (v []byte) {
@@ -4537,6 +4580,13 @@ func (m *DeleteObjectsResponseItem) GetStatus() (v DeleteObjectsResponseItem_Sta
 		return m.Status
 	}
 	return // zero
+}
+
+func (m *DeleteObjectsResponseItem) GetRequestedNullVersion() (v bool) {
+	if m != nil {
+		return m.RequestedNullVersion
+	}
+	return false
 }
 
 type DeleteObjectsResponseItemInfo struct {
